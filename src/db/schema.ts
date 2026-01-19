@@ -9,3 +9,18 @@ export const users = sqliteTable("users", {
     .notNull(),
   updatedAt: integer({ mode: "timestamp" }).default(sql`(unixepoch())`),
 });
+
+export const tasks = sqliteTable("tasks", {
+  id: integer().primaryKey({ autoIncrement: true }),
+  title: text().notNull(),
+  description: text(),
+  completed: integer({ mode: "boolean" }).default(false).notNull(),
+  priority: text().default("medium").notNull(), // low, medium, high
+  dueDate: integer({ mode: "timestamp" }),
+  createdAt: integer({ mode: "timestamp" })
+    .default(sql`(unixepoch())`)
+    .notNull(),
+  updatedAt: integer({ mode: "timestamp" })
+    .default(sql`(unixepoch())`)
+    .notNull(),
+});
