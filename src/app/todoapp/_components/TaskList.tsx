@@ -20,16 +20,11 @@ interface TaskListProps {
 
 export function TaskList({ tasks, onUpdate }: TaskListProps) {
   if (tasks.length === 0) {
-    return (
-      <div className="text-center py-12 text-muted-foreground">
-        <p className="text-lg">No tasks yet</p>
-        <p className="text-sm mt-2">Create your first task to get started!</p>
-      </div>
-    );
+    return null;
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-0.5">
       {tasks.map((task) => (
         <TaskItem key={task.id} task={task} onUpdate={onUpdate} onDelete={onUpdate} />
       ))}

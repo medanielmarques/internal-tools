@@ -1,24 +1,17 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { CalendarIcon, MoreVertical, Trash2 } from "lucide-react";
-import { format } from "date-fns";
+import { CalendarIcon, Flag, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { format, isToday, isTomorrow, isPast } from "date-fns";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
 
 interface Task {
   id: number;
@@ -38,6 +31,8 @@ interface TaskItemProps {
 }
 
 export function TaskItem({ task, onUpdate, onDelete }: TaskItemProps) {
+  const [isHovered, setIsHovered] = useState(false);
+
   const handleToggleComplete = async () => {
     try {
       await fetch("/api/tasks", {
@@ -70,84 +65,99 @@ export function TaskItem({ task, onUpdate, onDelete }: TaskItemProps) {
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case "high":
-        return "bg-red-500 hover:bg-red-600";
+        return "text-red-600";
       case "medium":
-        return "bg-yellow-500 hover:bg-yellow-600";
+        return "text-yellow-600";
       case "low":
-        return "bg-green-500 hover:bg-green-600";
+        return "text-blue-600";
       default:
-        return "bg-gray-500 hover:bg-gray-600";
+        return "text-gray-400";
     }
   };
 
-  const isOverdue =
-    task.dueDate && new Date(task.dueDate) < new Date() && !task.completed;
+  const formatDueDate = (date: Date) => {
+    if (isToday(date)) return "Today";
+    if (isTomorrow(date)) return "Tomorrow";
+    return format(date, "MMM d");
+  };
+
+  const getDueDateColor = () => {
+    if (!task.dueDate || task.completed) return "text-muted-foreground";
+    const date = new Date(task.dueDate);
+    if (isToday(date)) return "text-green-600";
+    if (isPast(date)) return "text-red-600";
+    return "text-muted-foreground";
+  };
 
   return (
-    <Card className={cn("transition-all", task.completed && "opacity-60")}>
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-start gap-3 flex-1">
-            <Checkbox
-              checked={task.completed}
-              onCheckedChange={handleToggleComplete}
-              className="mt-1"
-            />
-            <div className="flex-1 min-w-0">
-              <CardTitle
-                className={cn(
-                  "text-lg",
-                  task.completed && "line-through text-muted-foreground"
-                )}
-              >
-                {task.title}
-              </CardTitle>
-              {task.description && (
-                <CardDescription className="mt-1.5">
-                  {task.description}
-                </CardDescription>
-              )}
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <Badge className={getPriorityColor(task.priority)}>
-              {task.priority}
-            </Badge>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-8 w-8">
-                  <MoreVertical className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem
-                  onClick={handleDelete}
-                  className="text-red-600"
-                >
-                  <Trash2 className="mr-2 h-4 w-4" />
-                  Delete
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </div>
-      </CardHeader>
-      {task.dueDate && (
-        <CardContent className="pb-3">
-          <div
-            className={cn(
-              "flex items-center gap-2 text-sm",
-              isOverdue && "text-red-600 font-medium"
-            )}
-          >
-            <CalendarIcon className="h-4 w-4" />
-            <span>
-              {format(new Date(task.dueDate), "PPP")}
-              {isOverdue && " (Overdue)"}
-            </span>
-          </div>
-        </CardContent>
+    <div
+      className={cn(
+        "group flex items-start gap-3 py-2 px-3 rounded-md hover:bg-accent/50 transition-colors border-b border-transparent",
+        isHovered && "bg-accent/30"
       )}
-    </Card>
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* Checkbox */}
+      <div className="pt-0.5">
+        <Checkbox
+          checked={task.completed}
+          onCheckedChange={handleToggleComplete}
+          className={cn(
+            "rounded-full border-2 data-[state=checked]:bg-gray-400 data-[state=checked]:border-gray-400",
+            task.priority === "high" && "border-red-600",
+            task.priority === "medium" && "border-yellow-600",
+            task.priority === "low" && "border-blue-600"
+          )}
+        />
+      </div>
+
+      {/* Task Content */}
+      <div className="flex-1 min-w-0">
+        <div
+          className={cn(
+            "text-sm",
+            task.completed && "line-through text-muted-foreground"
+          )}
+        >
+          {task.title}
+        </div>
+        {task.description && (
+          <div className="text-xs text-muted-foreground mt-0.5">
+            {task.description}
+          </div>
+        )}
+        
+        {/* Due Date & Priority */}
+        <div className="flex items-center gap-3 mt-1">
+          {task.dueDate && (
+            <div className={cn("flex items-center gap-1 text-xs", getDueDateColor())}>
+              <CalendarIcon className="h-3 w-3" />
+              <span>{formatDueDate(new Date(task.dueDate))}</span>
+            </div>
+          )}
+          {task.priority !== "medium" && (
+            <Flag className={cn("h-3 w-3", getPriorityColor(task.priority))} />
+          )}
+        </div>
+      </div>
+
+      {/* Actions */}
+      <div className={cn("flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity", isHovered && "opacity-100")}>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon" className="h-7 w-7">
+              <MoreHorizontal className="h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onClick={handleDelete} className="text-red-600">
+              <Trash2 className="mr-2 h-4 w-4" />
+              Delete task
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </div>
   );
 }

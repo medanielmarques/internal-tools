@@ -1,11 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AddTaskDialog } from "./_components/AddTaskDialog";
+import { AddTaskInline } from "./_components/AddTaskInline";
 import { TaskList } from "./_components/TaskList";
+import { Sidebar } from "./_components/Sidebar";
 import { SortingControls, SortField, SortDirection } from "./_components/SortingControls";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CheckCircle2, Circle, ListTodo } from "lucide-react";
+import { isToday, isFuture, isPast } from "date-fns";
+import { MoreHorizontal } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface Task {
   id: number;
@@ -23,7 +31,7 @@ export default function TodoAppPage() {
   const [loading, setLoading] = useState(true);
   const [sortField, setSortField] = useState<SortField>("date");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
-  const [activeTab, setActiveTab] = useState("all");
+  const [activeView, setActiveView] = useState("inbox");
 
   const fetchTasks = async () => {
     try {
@@ -48,7 +56,6 @@ export default function TodoAppPage() {
       let comparison = 0;
 
       if (sortField === "date") {
-        // Handle null dates - put them at the end
         if (!a.dueDate && !b.dueDate) return 0;
         if (!a.dueDate) return 1;
         if (!b.dueDate) return -1;
@@ -65,78 +72,124 @@ export default function TodoAppPage() {
   };
 
   const filterTasks = (tasksToFilter: Task[]) => {
-    switch (activeTab) {
-      case "active":
-        return tasksToFilter.filter((task) => !task.completed);
-      case "completed":
-        return tasksToFilter.filter((task) => task.completed);
+    const activeTasks = tasksToFilter.filter((task) => !task.completed);
+
+    switch (activeView) {
+      case "today":
+        return activeTasks.filter((task) => {
+          if (!task.dueDate) return false;
+          const date = new Date(task.dueDate);
+          return isToday(date) || isPast(date);
+        });
+      case "upcoming":
+        return activeTasks.filter((task) => {
+          if (!task.dueDate) return false;
+          return isFuture(new Date(task.dueDate)) && !isToday(new Date(task.dueDate));
+        });
       default:
-        return tasksToFilter;
+        return activeTasks;
     }
   };
 
   const filteredAndSortedTasks = sortTasks(filterTasks(tasks));
+  const completedTasks = tasks.filter((task) => task.completed);
+  const sortedCompletedTasks = sortTasks(completedTasks);
 
-  const activeTasks = tasks.filter((task) => !task.completed).length;
-  const completedTasks = tasks.filter((task) => task.completed).length;
+  const getViewTitle = () => {
+    switch (activeView) {
+      case "today":
+        return "Today";
+      case "upcoming":
+        return "Upcoming";
+      default:
+        return "Inbox";
+    }
+  };
+
+  const taskCounts = {
+    inbox: tasks.filter((task) => !task.completed).length,
+    today: tasks.filter((task) => {
+      if (!task.dueDate || task.completed) return false;
+      const date = new Date(task.dueDate);
+      return isToday(date) || isPast(date);
+    }).length,
+    upcoming: tasks.filter((task) => {
+      if (!task.dueDate || task.completed) return false;
+      return isFuture(new Date(task.dueDate)) && !isToday(new Date(task.dueDate));
+    }).length,
+  };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 flex items-center justify-center">
-        <div className="text-lg text-muted-foreground">Loading tasks...</div>
+      <div className="flex h-screen items-center justify-center">
+        <div className="text-sm text-muted-foreground">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
-      <div className="container max-w-4xl mx-auto py-8 px-4">
+    <div className="flex h-screen bg-background">
+      {/* Sidebar */}
+      <Sidebar
+        activeView={activeView}
+        onViewChange={setActiveView}
+        taskCounts={taskCounts}
+      />
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h1 className="text-4xl font-bold tracking-tight mb-2">
-                My Tasks
-              </h1>
-              <p className="text-muted-foreground">
-                {activeTasks} active • {completedTasks} completed
-              </p>
-            </div>
-            <AddTaskDialog onTaskAdded={fetchTasks} />
+        <div className="border-b px-8 py-4">
+          <div className="flex items-center justify-between">
+            <h1 className="text-xl font-bold">{getViewTitle()}</h1>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-8 w-8">
+                  <MoreHorizontal className="h-5 w-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <div className="p-2">
+                  <SortingControls
+                    sortField={sortField}
+                    sortDirection={sortDirection}
+                    onSortFieldChange={setSortField}
+                    onSortDirectionChange={setSortDirection}
+                  />
+                </div>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
 
-        {/* Tabs for filtering */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-6">
-          <TabsList className="grid w-full grid-cols-3 mb-6">
-            <TabsTrigger value="all" className="gap-2">
-              <ListTodo className="h-4 w-4" />
-              All ({tasks.length})
-            </TabsTrigger>
-            <TabsTrigger value="active" className="gap-2">
-              <Circle className="h-4 w-4" />
-              Active ({activeTasks})
-            </TabsTrigger>
-            <TabsTrigger value="completed" className="gap-2">
-              <CheckCircle2 className="h-4 w-4" />
-              Completed ({completedTasks})
-            </TabsTrigger>
-          </TabsList>
-
-          {/* Sorting Controls */}
-          <div className="mb-6 p-4 bg-card rounded-lg border">
-            <SortingControls
-              sortField={sortField}
-              sortDirection={sortDirection}
-              onSortFieldChange={setSortField}
-              onSortDirectionChange={setSortDirection}
-            />
-          </div>
-
-          <TabsContent value={activeTab} className="mt-0">
+        {/* Content */}
+        <div className="flex-1 overflow-y-auto px-8 py-6">
+          <div className="max-w-3xl">
+            {/* Active Tasks */}
             <TaskList tasks={filteredAndSortedTasks} onUpdate={fetchTasks} />
-          </TabsContent>
-        </Tabs>
+
+            {/* Add Task */}
+            <div className="mt-2">
+              <AddTaskInline onTaskAdded={fetchTasks} />
+            </div>
+
+            {/* Completed Tasks */}
+            {sortedCompletedTasks.length > 0 && (
+              <div className="mt-8">
+                <details className="group">
+                  <summary className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-muted-foreground cursor-pointer hover:text-foreground">
+                    <span className="transition-transform group-open:rotate-90">▶</span>
+                    <span>Completed</span>
+                    <span className="text-xs">({sortedCompletedTasks.length})</span>
+                  </summary>
+                  <div className="mt-2">
+                    <TaskList tasks={sortedCompletedTasks} onUpdate={fetchTasks} />
+                  </div>
+                </details>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
