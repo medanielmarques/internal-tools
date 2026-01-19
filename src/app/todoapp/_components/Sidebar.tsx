@@ -13,11 +13,25 @@ interface SidebarProps {
   };
 }
 
-export function Sidebar({ activeView, onViewChange, taskCounts }: SidebarProps) {
+export function Sidebar({
+  activeView,
+  onViewChange,
+  taskCounts,
+}: SidebarProps) {
   const menuItems = [
     { id: "inbox", label: "Inbox", icon: Inbox, count: taskCounts.inbox },
-    { id: "today", label: "Today", icon: CalendarDays, count: taskCounts.today },
-    { id: "upcoming", label: "Upcoming", icon: Calendar, count: taskCounts.upcoming },
+    {
+      id: "today",
+      label: "Today",
+      icon: CalendarDays,
+      count: taskCounts.today,
+    },
+    {
+      id: "upcoming",
+      label: "Upcoming",
+      icon: Calendar,
+      count: taskCounts.upcoming,
+    },
   ];
 
   return (
@@ -38,7 +52,7 @@ export function Sidebar({ activeView, onViewChange, taskCounts }: SidebarProps) 
                   "flex items-center justify-between w-full px-3 py-2 text-sm rounded-md transition-colors",
                   activeView === item.id
                     ? "bg-accent text-foreground font-medium"
-                    : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+                    : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
                 )}
               >
                 <div className="flex items-center gap-3">

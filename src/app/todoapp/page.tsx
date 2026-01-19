@@ -4,7 +4,11 @@ import { useEffect, useState } from "react";
 import { AddTaskInline } from "./_components/AddTaskInline";
 import { TaskList } from "./_components/TaskList";
 import { Sidebar } from "./_components/Sidebar";
-import { SortingControls, SortField, SortDirection } from "./_components/SortingControls";
+import {
+  SortingControls,
+  SortField,
+  SortDirection,
+} from "./_components/SortingControls";
 import { isToday, isFuture, isPast } from "date-fns";
 import { MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -84,7 +88,9 @@ export default function TodoAppPage() {
       case "upcoming":
         return activeTasks.filter((task) => {
           if (!task.dueDate) return false;
-          return isFuture(new Date(task.dueDate)) && !isToday(new Date(task.dueDate));
+          return (
+            isFuture(new Date(task.dueDate)) && !isToday(new Date(task.dueDate))
+          );
         });
       default:
         return activeTasks;
@@ -115,7 +121,9 @@ export default function TodoAppPage() {
     }).length,
     upcoming: tasks.filter((task) => {
       if (!task.dueDate || task.completed) return false;
-      return isFuture(new Date(task.dueDate)) && !isToday(new Date(task.dueDate));
+      return (
+        isFuture(new Date(task.dueDate)) && !isToday(new Date(task.dueDate))
+      );
     }).length,
   };
 
@@ -178,12 +186,19 @@ export default function TodoAppPage() {
               <div className="mt-8">
                 <details className="group">
                   <summary className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-muted-foreground cursor-pointer hover:text-foreground">
-                    <span className="transition-transform group-open:rotate-90">▶</span>
+                    <span className="transition-transform group-open:rotate-90">
+                      ▶
+                    </span>
                     <span>Completed</span>
-                    <span className="text-xs">({sortedCompletedTasks.length})</span>
+                    <span className="text-xs">
+                      ({sortedCompletedTasks.length})
+                    </span>
                   </summary>
                   <div className="mt-2">
-                    <TaskList tasks={sortedCompletedTasks} onUpdate={fetchTasks} />
+                    <TaskList
+                      tasks={sortedCompletedTasks}
+                      onUpdate={fetchTasks}
+                    />
                   </div>
                 </details>
               </div>

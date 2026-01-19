@@ -26,7 +26,12 @@ export function TaskList({ tasks, onUpdate }: TaskListProps) {
   return (
     <div className="space-y-0.5">
       {tasks.map((task) => (
-        <TaskItem key={task.id} task={task} onUpdate={onUpdate} onDelete={onUpdate} />
+        <TaskItem
+          key={task.id}
+          task={task}
+          onUpdate={onUpdate}
+          onDelete={onUpdate}
+        />
       ))}
     </div>
   );

@@ -8,7 +8,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { CalendarIcon, Flag, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import {
+  CalendarIcon,
+  Flag,
+  MoreHorizontal,
+  Pencil,
+  Trash2,
+} from "lucide-react";
 import { format, isToday, isTomorrow, isPast } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -93,7 +99,7 @@ export function TaskItem({ task, onUpdate, onDelete }: TaskItemProps) {
     <div
       className={cn(
         "group flex items-start gap-3 py-2 px-3 rounded-md hover:bg-accent/50 transition-colors border-b border-transparent",
-        isHovered && "bg-accent/30"
+        isHovered && "bg-accent/30",
       )}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -107,7 +113,7 @@ export function TaskItem({ task, onUpdate, onDelete }: TaskItemProps) {
             "rounded-full border-2 data-[state=checked]:bg-gray-400 data-[state=checked]:border-gray-400",
             task.priority === "high" && "border-red-600",
             task.priority === "medium" && "border-yellow-600",
-            task.priority === "low" && "border-blue-600"
+            task.priority === "low" && "border-blue-600",
           )}
         />
       </div>
@@ -117,7 +123,7 @@ export function TaskItem({ task, onUpdate, onDelete }: TaskItemProps) {
         <div
           className={cn(
             "text-sm",
-            task.completed && "line-through text-muted-foreground"
+            task.completed && "line-through text-muted-foreground",
           )}
         >
           {task.title}
@@ -127,11 +133,16 @@ export function TaskItem({ task, onUpdate, onDelete }: TaskItemProps) {
             {task.description}
           </div>
         )}
-        
+
         {/* Due Date & Priority */}
         <div className="flex items-center gap-3 mt-1">
           {task.dueDate && (
-            <div className={cn("flex items-center gap-1 text-xs", getDueDateColor())}>
+            <div
+              className={cn(
+                "flex items-center gap-1 text-xs",
+                getDueDateColor(),
+              )}
+            >
               <CalendarIcon className="h-3 w-3" />
               <span>{formatDueDate(new Date(task.dueDate))}</span>
             </div>
@@ -143,7 +154,12 @@ export function TaskItem({ task, onUpdate, onDelete }: TaskItemProps) {
       </div>
 
       {/* Actions */}
-      <div className={cn("flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity", isHovered && "opacity-100")}>
+      <div
+        className={cn(
+          "flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity",
+          isHovered && "opacity-100",
+        )}
+      >
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="h-7 w-7">

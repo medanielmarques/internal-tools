@@ -39,10 +39,12 @@ export function SortingControls({
           By Name
         </button>
       </div>
-      
+
       <div className="pt-2 border-t">
         <button
-          onClick={() => onSortDirectionChange(sortDirection === "asc" ? "desc" : "asc")}
+          onClick={() =>
+            onSortDirectionChange(sortDirection === "asc" ? "desc" : "asc")
+          }
           className="w-full flex items-center justify-between px-2 py-1.5 text-sm rounded hover:bg-accent transition-colors"
         >
           <span>{sortDirection === "asc" ? "Ascending" : "Descending"}</span>

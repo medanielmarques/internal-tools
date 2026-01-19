@@ -89,7 +89,10 @@ export function AddTaskInline({ onTaskAdded }: AddTaskInlineProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border rounded-lg p-3 bg-card shadow-sm">
+    <form
+      onSubmit={handleSubmit}
+      className="border rounded-lg p-3 bg-card shadow-sm"
+    >
       <div className="space-y-2">
         <Input
           value={title}
@@ -113,10 +116,7 @@ export function AddTaskInline({ onTaskAdded }: AddTaskInlineProps) {
             <Button
               variant="ghost"
               size="sm"
-              className={cn(
-                "gap-2 h-7 text-xs",
-                dueDate && "text-green-600"
-              )}
+              className={cn("gap-2 h-7 text-xs", dueDate && "text-green-600")}
             >
               <CalendarIcon className="h-3.5 w-3.5" />
               {dueDate ? format(dueDate, "MMM d") : "Due date"}
@@ -141,7 +141,7 @@ export function AddTaskInline({ onTaskAdded }: AddTaskInlineProps) {
                 "gap-2 h-7 text-xs",
                 priority === "high" && "text-red-600",
                 priority === "medium" && "text-yellow-600",
-                priority === "low" && "text-blue-600"
+                priority === "low" && "text-blue-600",
               )}
             >
               <Flag className="h-3.5 w-3.5" />

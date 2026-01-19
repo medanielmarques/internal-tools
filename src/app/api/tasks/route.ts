@@ -1,7 +1,7 @@
 import { db } from "@/db";
 import { tasks } from "@/db/schema";
 import { eq } from "drizzle-orm";
-import { NextRequest, NextResponse } from "next/server"; 
+import { NextRequest, NextResponse } from "next/server";
 
 // GET all tasks
 export async function GET() {
@@ -12,7 +12,7 @@ export async function GET() {
     console.error("Error fetching tasks:", error);
     return NextResponse.json(
       { error: "Failed to fetch tasks" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -24,10 +24,7 @@ export async function POST(request: NextRequest) {
     const { title, description, priority, dueDate } = body;
 
     if (!title) {
-      return NextResponse.json(
-        { error: "Title is required" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Title is required" }, { status: 400 });
     }
 
     const newTask = await db
@@ -46,7 +43,7 @@ export async function POST(request: NextRequest) {
     console.error("Error creating task:", error);
     return NextResponse.json(
       { error: "Failed to create task" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -84,7 +81,7 @@ export async function PATCH(request: NextRequest) {
     console.error("Error updating task:", error);
     return NextResponse.json(
       { error: "Failed to update task" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -106,7 +103,7 @@ export async function DELETE(request: NextRequest) {
     console.error("Error deleting task:", error);
     return NextResponse.json(
       { error: "Failed to delete task" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
