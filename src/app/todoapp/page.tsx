@@ -3,21 +3,20 @@
 import { isFuture, isPast, isToday } from "date-fns";
 import { MoreHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { AddTaskInline } from "./_components/AddTaskInline";
-import { Sidebar } from "./_components/Sidebar";
+import { AddTaskInline } from "@/app/todoapp/_components/AddTaskInline";
+import { Sidebar } from "@/app/todoapp/_components/Sidebar";
 import {
   type SortDirection,
   type SortField,
   SortingControls,
-} from "./_components/SortingControls";
-import { TaskList } from "./_components/TaskList";
+} from "@/app/todoapp/_components/SortingControls";
+import { TaskList } from "@/app/todoapp/_components/TaskList";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface Task {
   id: number;
