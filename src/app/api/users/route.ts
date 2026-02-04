@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAllUsers, createUser } from "@/db/queries";
+import { createUser, getAllUsers } from "@/db/queries";
 
 export async function GET() {
   try {

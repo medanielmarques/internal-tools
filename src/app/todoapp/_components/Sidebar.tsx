@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Inbox, Calendar, ListChecks } from "lucide-react";
+import { Calendar, CalendarDays, Inbox, ListChecks } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface SidebarProps {

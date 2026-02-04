@@ -1,16 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AddTaskInline } from "./_components/AddTaskInline";
-import { TaskList } from "./_components/TaskList";
-import { Sidebar } from "./_components/Sidebar";
-import {
-  SortingControls,
-  SortField,
-  SortDirection,
-} from "./_components/SortingControls";
-import { isToday, isFuture, isPast } from "date-fns";
+import { isFuture, isPast, isToday } from "date-fns";
 import { MoreHorizontal } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -18,6 +10,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { AddTaskInline } from "./_components/AddTaskInline";
+import { Sidebar } from "./_components/Sidebar";
+import {
+  type SortDirection,
+  type SortField,
+  SortingControls,
+} from "./_components/SortingControls";
+import { TaskList } from "./_components/TaskList";
 
 interface Task {
   id: number;
