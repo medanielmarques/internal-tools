@@ -11,8 +11,8 @@ import {
 } from "@/app/pomodoro/lib/constants";
 import { useLocalStorageSettings } from "@/app/pomodoro/lib/use-local-storage-settings";
 
-const AUDIO_ALARM = "../audio/alarm.mp3";
-const AUDIO_TOGGLE_TIMER = "../audio/toggle-timer.mp3";
+const AUDIO_ALARM = "../pomodoro/audio/alarm.mp3";
+const AUDIO_TOGGLE_TIMER = "../pomodoro/audio/toggle-timer.mp3";
 
 export function playAlarmSound() {
   const alarmSound = new Audio(AUDIO_ALARM);

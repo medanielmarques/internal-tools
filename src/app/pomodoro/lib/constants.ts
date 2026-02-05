@@ -67,7 +67,7 @@ export const ACTIVITY_STATE_TRANSITIONS: ActivityStateTransitions = {
   },
 };
 
-export const AUDIO_WHITE_NOISE = "../audio/white-noise.mp3";
+export const AUDIO_WHITE_NOISE = "../pomodoro/audio/white-noise.mp3";
 
 export const SHORTCUT_KEYS = {
   COMMAND_CENTER: ["k", "K"],

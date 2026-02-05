@@ -82,9 +82,9 @@ function PlayPauseButton() {
   }
 
   const icon = isTimerRunning ? (
-    <Pause weight="fill" className="h-9 w-9 md:h-11 md:w-11" />
+    <Pause weight="fill" className="size-9 md:size-11" />
   ) : (
-    <Play weight="fill" className="h-9 w-9 md:h-11 md:w-11" />
+    <Play weight="fill" className="size-9 md:size-11" />
   );
 
   return (
