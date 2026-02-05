@@ -1,11 +1,11 @@
-import { create } from "zustand"
+import { create } from "zustand";
 
 type CommandCenterStore = {
-  isCommandCenterOpen: boolean
+  isCommandCenterOpen: boolean;
   actions: {
-    setIsCommandCenterOpen: (isOpen: boolean) => void
-  }
-}
+    setIsCommandCenterOpen: (isOpen: boolean) => void;
+  };
+};
 
 const useCommandCenterStore = create<CommandCenterStore>((set) => ({
   isCommandCenterOpen: false,
@@ -14,10 +14,10 @@ const useCommandCenterStore = create<CommandCenterStore>((set) => ({
     setIsCommandCenterOpen: (isOpen: boolean) =>
       set({ isCommandCenterOpen: isOpen }),
   },
-}))
+}));
 
 export const useIsCommandCenterOpen = () =>
-  useCommandCenterStore((state) => state.isCommandCenterOpen)
+  useCommandCenterStore((state) => state.isCommandCenterOpen);
 
 export const useCommandCenterActions = () =>
-  useCommandCenterStore((state) => state.actions)
+  useCommandCenterStore((state) => state.actions);
