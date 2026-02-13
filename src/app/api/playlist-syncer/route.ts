@@ -1,3 +1,11 @@
+import { NextResponse } from "next/server";
+import { getBaseDir } from "@/server/playlist-syncer";
+
+export const runtime = "nodejs";
+
 export async function GET() {
-  return new Response("Hello, Playlist Syncer!");
+  return NextResponse.json({
+    ok: true,
+    baseDir: getBaseDir(),
+  });
 }
