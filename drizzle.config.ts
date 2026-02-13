@@ -1,7 +1,6 @@
 import { config } from "dotenv";
 import { defineConfig } from "drizzle-kit";
 
-// Carrega as variáveis de ambiente do .env.local
 config({ path: ".env.local" });
 
 export default defineConfig({
@@ -9,7 +8,7 @@ export default defineConfig({
   out: "./drizzle",
   dialect: "turso",
   dbCredentials: {
-    url: process.env.TURSO_DATABASE_URL!,
-    authToken: process.env.TURSO_AUTH_TOKEN!,
+    url: process.env.DATABASE_URL ?? "file:./data/internal-tools.db",
+    authToken: process.env.DATABASE_AUTH_TOKEN,
   },
 });
